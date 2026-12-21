@@ -28,7 +28,8 @@ class Task(db.Model):
     completed = db.Column(db.Boolean, default=False)
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(UTC))
 
-
+with app.app_context():
+    db.create_all()
 tasks = []
 
 
